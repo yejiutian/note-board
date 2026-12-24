@@ -29,6 +29,7 @@ func newStore() *Store {
 	return &Store{next: 1}
 }
 
+// List 返回当前内存中的便签副本
 func (s *Store) List() []Note {
 	s.mu.Lock()
 	defer s.mu.Unlock()
