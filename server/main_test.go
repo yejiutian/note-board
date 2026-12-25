@@ -41,3 +41,13 @@ func TestNotesAPI(t *testing.T) {
 		t.Fatalf("delete status = %d", rec.Code)
 	}
 }
+
+func TestCreateNoteRejectsEmptyText(t *testing.T) {
+	h := newHandler(newStore())
+	body, _ := json.Marshal(map[string]string{"text": "   "})
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/notes", bytes.NewReader(body)))
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("status = %d", rec.Code)
+	}
+}
