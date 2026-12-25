@@ -38,7 +38,7 @@ onMounted(load)
   <main class="board">
     <h1>Note Board</h1>
     <form class="composer" @submit.prevent="add">
-      <input v-model="text" placeholder="写点什么..." />
+      <input v-model="text" placeholder="写点什么..." maxlength="200" />
       <button type="submit">添加</button>
     </form>
     <p v-if="error" class="error">{{ error }}</p>
